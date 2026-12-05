@@ -1637,7 +1637,8 @@ elif page == "Student Feedback":
         "Your feedback helps make the Internet Safety Academy better "
         "for future students."
     )
-
 else:
+  
     st.title(page)
     st.info("This section is currently under construction. We'll build it together!")
+
