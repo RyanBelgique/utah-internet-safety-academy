@@ -1499,8 +1499,7 @@ elif page == "Final Quiz":
 
 elif page == "Student Feedback":
 
-    import csv
-    import os
+   
     from datetime import datetime
 
     st.title("📝 Student Feedback")
@@ -1577,29 +1576,19 @@ elif page == "Student Feedback":
             st.warning("Please select a website rating before submitting.")
 
         else:
-            feedback_file = "student_feedback.csv"
+         
+            try:
+                import gspread
 
-            file_exists = os.path.exists(feedback_file)
+                client = gspread.service_account_from_dict(
+                    dict(st.secrets["gcp_service_account"])
+                )
 
-            with open(
-                feedback_file,
-                "a",
-                newline="",
-                encoding="utf-8"
-            ) as file:
+                worksheet = client.open(
+                    "Utah Legacy Project - Student Feedback"
+                ).sheet1
 
-                writer = csv.writer(file)
-
-                if not file_exists:
-                    writer.writerow([
-                        "Date",
-                        "Rating",
-                        "Most Useful Lesson",
-                        "Suggested Improvements",
-                        "Additional Comments"
-                    ])
-
-                writer.writerow([
+                worksheet.append_row([
                     datetime.now().strftime("%Y-%m-%d %H:%M"),
                     rating,
                     useful_lesson,
@@ -1607,9 +1596,15 @@ elif page == "Student Feedback":
                     comments
                 ])
 
-            st.success(
-                "Thank you! Your anonymous feedback has been submitted."
-            )
+                st.success(
+                    "Thank you! Your anonymous feedback has been submitted."
+                )
+
+            except Exception:
+                st.error(
+                    "We couldn't submit your feedback right now. "
+                    "Please try again later."
+                )
 
     st.divider()
 
