@@ -102,6 +102,30 @@ st.markdown("""
     [data-testid="stAlert"] div {
         color: #172B4D !important;
     }
+    
+    /* Text input fields and feedback form */
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea,
+    [data-testid="stSelectbox"] div[data-baseweb="select"] {
+        background-color: #FFFFFF !important;
+        color: #172B4D !important;
+        border: 1px solid #AABBD0 !important;
+    }
+
+    /* Text typed into input fields */
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea {
+        -webkit-text-fill-color: #172B4D !important;
+        caret-color: #172B4D !important;
+    }
+
+    /* Placeholder text */
+    [data-testid="stTextInput"] input::placeholder,
+    [data-testid="stTextArea"] textarea::placeholder {
+        color: #667B96 !important;
+        opacity: 1 !important;
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
