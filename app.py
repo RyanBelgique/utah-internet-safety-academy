@@ -1,5 +1,6 @@
 
 import streamlit as st
+st.set_option("client.toolbarMode", "viewer")
 
 # Page configuration
 st.set_page_config(
